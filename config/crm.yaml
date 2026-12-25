@@ -38,7 +38,6 @@ quotes:
 tasks:
   remind_at: "08:00" # reminders go out by email the morning a task is due
 
-
 # mail: # for task reminders and quotes sent by email
 #   host: smtp.example.com
 #   port: 587
