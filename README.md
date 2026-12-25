@@ -164,6 +164,8 @@ Open the link from the log once to create the owner account; there is no default
 | `CRM_CONFIG` | `/config/crm.yaml` | The settings file |
 | the variables the file names | | The mail password, calendar client ids and secrets, Audience and Messages tokens |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products, for the product switcher |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `CRM_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key: sign-in secrets and calendar tokens |
 | `CRM_DB` | `/data/crm.db` | SQLite file (WAL), on the `/data` volume |
 | `CRM_METRICS_PORT` | | Serve `/metrics` on this port only (ADR 0026) |

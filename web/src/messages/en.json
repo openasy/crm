@@ -11,6 +11,8 @@
     "members": "Members",
     "signIn": "Sign-in",
     "apiTokens": "API tokens",
+    "auditLog": "Audit log",
+    "backups": "Backups",
     "account": "Account"
   },
   "search": { "deal": "Deal", "company": "Company", "contact": "Contact" },
@@ -398,6 +400,10 @@
     "signinDetail": "How people sign in: passwords, and identity providers over OIDC.",
     "tokens": "API tokens",
     "tokensDetail": "Tokens for scripts and other products, each with one role and an expiry. Helpdesk needs a viewer token, Live Chat an editor token, Audience an admin token.",
+    "audit-log": "Audit log",
+    "audit-logDetail": "Who did what, and what was refused.",
+    "backups": "Backups",
+    "backupsDetail": "Copies of this product's database, and how to restore one.",
     "adminsOnly": "Only admins see this",
     "askAnAdmin": "Ask an admin of this CRM.",
     "signOut": "Sign out"

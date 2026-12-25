@@ -11,6 +11,8 @@
     "members": "Üyeler",
     "signIn": "Giriş",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap"
   },
   "search": { "deal": "Fırsat", "company": "Şirket", "contact": "Kişi" },
@@ -398,6 +400,10 @@
     "signinDetail": "İnsanlar nasıl giriş yapar: şifreler ve OIDC ile kimlik sağlayıcılar.",
     "tokens": "API anahtarları",
     "tokensDetail": "Betikler ve diğer ürünler için anahtarlar; her birinin bir rolü ve bitiş tarihi var. Helpdesk izleyici, Live Chat düzenleyici, Audience yönetici anahtarı ister.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme.",
     "adminsOnly": "Bunu yalnızca yöneticiler görür",
     "askAnAdmin": "Bu CRM'in bir yöneticisine sorun.",
     "signOut": "Çıkış yap"

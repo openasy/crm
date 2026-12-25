@@ -22,12 +22,24 @@ import {
   useThemePreference,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
 import {
   Building2,
   CalendarDays,
   CheckSquare,
+  DatabaseBackup,
   Handshake,
   Kanban,
   KeyRound,
@@ -35,6 +47,7 @@ import {
   LogIn,
   LogOut,
   Plug,
+  ScrollText,
   Settings as SettingsIcon,
   Trophy,
   UserRound,
@@ -48,7 +61,20 @@ import { useT, setViewerLocale } from "./i18n.ts";
 import { IntegrationsPage, MeetingsPage, SettingsFilePage, TasksPage } from "./pages.tsx";
 import { CompaniesPage, CompanyPage, ContactPage } from "./records.tsx";
 
-const PAGES = ["pipeline", "companies", "tasks", "meetings", "integrations", "settings", "account", "members", "signin", "tokens"] as const;
+const PAGES = [
+  "pipeline",
+  "companies",
+  "tasks",
+  "meetings",
+  "integrations",
+  "settings",
+  "account",
+  "members",
+  "signin",
+  "tokens",
+  "audit-log",
+  "backups",
+] as const;
 type Page = (typeof PAGES)[number];
 type Route = { page: "overview" | Page } | { page: "deal" | "company" | "contact"; id: string };
 /** The first path segments that are pages of this UI, for followLinks. */
@@ -239,7 +265,7 @@ function OverviewPage({ call, settings }: Ctx) {
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("auth.adminsOnly")}>{t("auth.askAnAdmin")}</EmptyState>;
@@ -256,7 +282,19 @@ function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -349,6 +387,8 @@ function Product() {
           { id: "members", label: msg("nav.members"), icon: Users },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
@@ -382,7 +422,12 @@ function Product() {
           {summary.file.error}
         </Callout>
       )}
-      {route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+      {route.page === "account" ||
+      route.page === "members" ||
+      route.page === "signin" ||
+      route.page === "tokens" ||
+      route.page === "audit-log" ||
+      route.page === "backups" ? (
         <AuthSettingsPage page={route.page} />
       ) : !ctx ? (
         <PageHeader title={msg("loading")} />
